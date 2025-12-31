@@ -45,7 +45,7 @@ function App() {
     const [selectedCategory, setSelectedCategory] = useState("All");
 
     const navigate = useNavigate();
-    const API_URL = import.meta.env.DEV ? "http://localhost:5000" : "https://methakadai.onrender.com";
+    const API_URL = import.meta.env.DEV ? "http://localhost:5000" : "https://tkn-groups.onrender.com";
 
     // 🔥 HELPER: Fetch Avatar
     const fetchUserAvatar = async (uName) => {

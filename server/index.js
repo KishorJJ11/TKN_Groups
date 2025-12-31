@@ -2,6 +2,8 @@
 const dns = require('node:dns');
 dns.setDefaultResultOrder('ipv4first');
 
+const cors = require('cors');
+
 const path = require('path'); // 🔥 ADDED THIS
 const fs = require('fs');     // 🔥 ADDED THIS (Safe check kaga)
 require('dotenv').config({ path: path.resolve(__dirname, './.env') });
@@ -13,19 +15,11 @@ const nodemailer = require('nodemailer');
 const app = express();
 
 // --- 🔥 THE FIX: CORS MANUAL HEADERS 🔥 ---
-app.use((req, res, next) => {
-    const origin = req.headers.origin;
-    if (origin) {
-        res.setHeader("Access-Control-Allow-Origin", origin);
-    }
-    res.header("Access-Control-Allow-Credentials", "true");
-    res.header("Access-Control-Allow-Methods", "GET, POST, PUT, DELETE, OPTIONS");
-    res.header("Access-Control-Allow-Headers", "Origin, X-Requested-With, Content-Type, Accept, Authorization");
-    if (req.method === "OPTIONS") {
-        return res.status(200).end();
-    }
-    next();
-});
+app.use(cors({
+    origin: ["http://localhost:5173", "https://tkngroups.vercel.app"], // Unga Vercel Link inga podunga
+    credentials: true,
+    methods: ["GET", "POST", "PUT", "DELETE"]
+}));
 
 app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ limit: '10mb', extended: true }));
