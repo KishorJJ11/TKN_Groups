@@ -1,0 +1,13 @@
+:root {
+  --primary-color: #C5A028; /* MST Gold */
+  --secondary-color: #1a1a1a; /* MST Black */
+  --text-light: #ffffff;
+  --text-dark: #333333;
+  --accent-gold: #FFD700;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
